@@ -1,8 +1,17 @@
+const API = window.location.origin;
+
 const form = document.getElementById('addProductForm');
 
-const user = JSON.parse(localStorage.getItem('user'));
+let user = null;
 
-if (!user) {
+try {
+    user = JSON.parse(localStorage.getItem('user'));
+} catch (e) {
+    localStorage.removeItem('user');
+}
+
+
+if (!user || !user.id) {
     window.location.href = "login.html";
 }
 
@@ -17,32 +26,29 @@ form.addEventListener('submit', async (e) => {
     formData.append('description', document.getElementById('description').value);
     formData.append('seller_id', user.id);
 
-    // 🔥 FILE
-    formData.append('image', document.getElementById('image').files[0]);
+    // IMAGE FILE
+    const file = document.getElementById('image').files[0];
+    if (file) {
+        formData.append('image', file);
+    }
 
-    const res = await fetch('http://localhost:5000/api/products/add', {
-        method: 'POST',
-        body: formData
-    });
+    try {
+        const res = await fetch(`${API}/api/products/add`, {
+            method: 'POST',
+            body: formData
+        });
 
-    const data = await res.json();
+        const data = await res.json();
 
-    if (data.success) {
-        alert("Product Added!");
-        window.location.href = "seller-dashboard.html";
-    } else {
-        alert("Upload failed");
+        if (data.success) {
+            alert("Product Added!");
+            window.location.href = "seller-dashboard.html";
+        } else {
+            alert(data.message || "Upload failed");
+        }
+
+    } catch (err) {
+        console.error(err);
+        alert("Server error");
     }
 });
-
-
-
-
-
-
-
-
-
-
-
-

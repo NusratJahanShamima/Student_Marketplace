@@ -1,5 +1,6 @@
+const API = window.location.origin;
 
-// ================= REGISTER =================
+// REGISTER
 const registerForm = document.getElementById('registerForm');
 
 if (registerForm) {
@@ -10,14 +11,13 @@ if (registerForm) {
         const email = document.getElementById('email').value.trim();
         const password = document.getElementById('password').value.trim();
 
-        // 🔴 validation
         if (!name || !email || !password) {
             alert("All fields are required");
             return;
         }
 
         try {
-            const res = await fetch('/api/auth/register', {
+            const res = await fetch(`${API}/api/auth/register`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ name, email, password })
@@ -40,7 +40,7 @@ if (registerForm) {
 }
 
 
-// ================= LOGIN =================
+//  LOGIN 
 const loginForm = document.getElementById('loginForm');
 
 if (loginForm) {
@@ -50,14 +50,13 @@ if (loginForm) {
         const email = document.getElementById('email').value.trim();
         const password = document.getElementById('password').value.trim();
 
-        // 🔴 validation
         if (!email || !password) {
             alert("All fields are required");
             return;
         }
 
         try {
-            const res = await fetch('/api/auth/login', {
+            const res = await fetch(`${API}/api/auth/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password })
@@ -67,10 +66,8 @@ if (loginForm) {
 
             if (data.success) {
 
-                // 🔥 CLEAR OLD DATA FIRST (VERY IMPORTANT)
+                
                 localStorage.removeItem('user');
-
-                // 🔥 SAVE NEW USER
                 localStorage.setItem('user', JSON.stringify(data.user));
 
                 alert("Login successful");

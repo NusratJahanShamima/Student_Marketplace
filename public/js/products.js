@@ -1,16 +1,14 @@
+const API = window.location.origin;
 
-// ================= GET USER =================
 function getUser() {
     return JSON.parse(localStorage.getItem('user'));
 }
 
-// ================= PARAMS =================
 const params = new URLSearchParams(window.location.search);
 const category = params.get('category');
 const search = params.get('search');
 
-// ================= BUILD URL =================
-let url = '/api/products';
+let url = `${API}/api/products`;
 
 let query = [];
 
@@ -22,7 +20,7 @@ if (query.length > 0) {
 }
 
 
-// ================= FETCH =================
+//  FETCH 
 fetch(url)
     .then(res => res.json())
     .then(data => {
@@ -43,7 +41,7 @@ fetch(url)
                 <div class="col-md-4 mb-4">
                     <div class="card shadow-sm h-100">
 
-                        <img src="/uploads/${product.image}" class="card-img-top">
+                        <img src="${API}/uploads/${product.image}" class="card-img-top">
 
                         <div class="card-body d-flex flex-column">
 
@@ -87,7 +85,7 @@ fetch(url)
     .catch(err => console.log(err));
 
 
-// ================= CONTACT =================
+// CONTACT 
 function contactSeller(productId, sellerId) {
 
     const user = getUser();
@@ -98,11 +96,12 @@ function contactSeller(productId, sellerId) {
         return;
     }
 
-    window.location.href = `chat.html?product_id=${productId}&seller_id=${sellerId}`;
+    
+    window.location.href = `chat.html?product_id=${productId}&receiver_id=${sellerId}`;
 }
 
 
-// ================= SAVE =================
+
 function saveProduct(productId) {
 
     const user = getUser();
@@ -113,7 +112,7 @@ function saveProduct(productId) {
         return;
     }
 
-    fetch('/api/products/save', {
+    fetch(`${API}/api/products/save`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -135,7 +134,7 @@ function saveProduct(productId) {
 }
 
 
-// ================= SEARCH =================
+
 const form = document.getElementById('searchForm');
 
 if (form) {

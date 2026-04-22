@@ -1,47 +1,40 @@
-/* Fix body scroll */
+
 body {
     margin: 0;
 }
 
-/* Navbar height fix */
 .navbar {
     height: 70px;
     z-index: 1000;
 }
-
-/* Background */
 .add-bg {
-    background: url('../images/add.jpg') no-repeat center center/cover;
+    background: url('../images/flo.jpg') no-repeat center center/cover;
     min-height: 100vh;
     backdrop-filter: blur(4px);
 }
 
-/* Container fix */
 .add-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-top: 80px; /* 🔥 IMPORTANT */
+    padding-top: 80px; 
     padding-bottom: 40px;
 }
 
-/* Card */
 .add-card {
     width: 420px;
-    background: rgba(255, 255, 255, 0.95); /* glass effect */
+    background: rgba(255, 255, 255, 0.95); 
     padding: 25px;
     border-radius: 15px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.25);
 }
 
-/* Inputs */
 .add-card input,
 .add-card select,
 .add-card textarea {
     border-radius: 8px;
 }
 
-/* Button */
 .btn-success {
     background-color: #198754;
     border: none;

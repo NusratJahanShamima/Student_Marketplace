@@ -1,26 +1,26 @@
-// ================= GET USER (SAFE) =================
+const API = window.location.origin;
+
 function getUser() {
     return JSON.parse(localStorage.getItem('user'));
 }
 
-// ================= GET ID =================
 const params = new URLSearchParams(window.location.search);
 const id = params.get('id');
 
-// ================= FETCH PRODUCT =================
-fetch(`/api/products/${id}`)
+
+
+fetch(`${API}/api/products/${id}`)
     .then(res => res.json())
     .then(product => {
 
-        const user = getUser(); // ✅ ALWAYS FRESH
-
+        const user = getUser(); 
         const container = document.getElementById('productDetails');
 
         container.innerHTML = `
             <div class="row">
 
                 <div class="col-md-6">
-                    <img src="/uploads/${product.image}" class="product-img">
+                    <img src="${API}/uploads/${product.image}" class="product-img">
                 </div>
 
                 <div class="col-md-6">
@@ -60,17 +60,19 @@ fetch(`/api/products/${id}`)
 
         setupContactButton(product);
         if (user) setupSaveButton(product.id);
-    });
+    })
+    .catch(err => console.log(err));
 
 
-// ================= CONTACT BUTTON =================
+
+
 function setupContactButton(product) {
 
     const btn = document.getElementById('contactBtn');
 
     btn.addEventListener('click', () => {
 
-        const user = getUser(); // ✅ always fresh
+        const user = getUser();
 
         if (!user) {
             alert("Please login first!");
@@ -78,21 +80,21 @@ function setupContactButton(product) {
             return;
         }
 
-        // ✅ PASS seller_id (VERY IMPORTANT)
-       window.location.href =
-  `chat.html?product_id=${id}&seller_id=${product.seller_id}`;
+        
+        window.location.href =
+            `chat.html?product_id=${id}&receiver_id=${product.seller_id}`;
     });
 }
 
 
-// ================= SAVE BUTTON =================
+
 function setupSaveButton(product_id) {
 
     const btn = document.getElementById('saveBtn');
 
     btn.addEventListener('click', () => {
 
-        const user = getUser(); // ✅ fresh
+        const user = getUser();
 
         if (!user) {
             alert("Please login first!");
@@ -102,10 +104,10 @@ function setupSaveButton(product_id) {
 
         const user_id = user.id;
 
-        // 🔴 UNSAVE
+        // UNSAVE
         if (btn.classList.contains('btn-success')) {
 
-            fetch('/api/products/unsave', {
+            fetch(`${API}/api/products/unsave`, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({ user_id, product_id })
@@ -115,13 +117,14 @@ function setupSaveButton(product_id) {
                 btn.classList.remove('btn-success');
                 btn.classList.add('btn-outline-success');
                 btn.innerHTML = '<i class="bi bi-bookmark"></i> Save';
-            });
+            })
+            .catch(err => console.log(err));
 
         } 
-        // 🔵 SAVE
+        // SAVE
         else {
 
-            fetch('/api/products/save', {
+            fetch(`${API}/api/products/save`, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({ user_id, product_id })
@@ -131,7 +134,8 @@ function setupSaveButton(product_id) {
                 btn.classList.remove('btn-outline-success');
                 btn.classList.add('btn-success');
                 btn.innerHTML = '<i class="bi bi-bookmark-fill"></i> Saved';
-            });
+            })
+            .catch(err => console.log(err));
 
         }
 

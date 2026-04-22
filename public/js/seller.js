@@ -1,4 +1,5 @@
-// 🔐 CHECK LOGIN (SAFE)
+const API = window.location.origin;
+
 let user = null;
 
 try {
@@ -11,7 +12,6 @@ if (!user || !user.id) {
     window.location.href = "login.html";
 }
 
-// ✅ USER INFO
 const user_id = user.id;
 
 // SHOW NAME
@@ -20,10 +20,10 @@ document.querySelectorAll('.username').forEach(el => {
 });
 
 
-// ================= LOAD PRODUCTS =================
+// LOAD PRODUCTS
 async function loadProducts() {
     try {
-        const res = await fetch(`/api/products?user_id=${user_id}`);
+        const res = await fetch(`${API}/api/products?user_id=${user_id}`);
         const data = await res.json();
 
         const container = document.getElementById('productList');
@@ -39,7 +39,7 @@ async function loadProducts() {
                 <div class="listing-item">
 
                     <div class="d-flex align-items-center">
-                        <img src="/uploads/${product.image}" class="list-img">
+                        <img src="${API}/uploads/${product.image}" class="list-img">
 
                         <div>
                             <h6>${product.title}</h6>
@@ -77,10 +77,10 @@ async function loadProducts() {
 }
 
 
-// ================= LOAD MESSAGES =================
+// LOAD MESSAGE COUNT 
 async function loadMessages() {
     try {
-        const res = await fetch(`/api/messages/count/${user_id}`);
+        const res = await fetch(`${API}/api/messages/count/${user_id}`);
         const data = await res.json();
 
         const msgEl = document.getElementById('totalMessages');
@@ -94,18 +94,12 @@ async function loadMessages() {
 }
 
 
-// ================= DELETE =================
+// DELETE PRODUCT 
 function deleteProduct(id) {
-
-    if (!user) {
-        alert("Login required");
-        window.location.href = "login.html";
-        return;
-    }
 
     if (!confirm("Delete this product?")) return;
 
-    fetch(`/api/products/${id}`, {
+    fetch(`${API}/api/products/${id}`, {
         method: 'DELETE'
     })
     .then(() => loadProducts())
@@ -113,10 +107,10 @@ function deleteProduct(id) {
 }
 
 
-// ================= SAVED ITEMS =================
+// SAVED ITEMS 
 async function loadSavedItems() {
     try {
-        const res = await fetch(`/api/products/saved/${user_id}`);
+        const res = await fetch(`${API}/api/products/saved/${user_id}`);
         const data = await res.json();
 
         const savedEl = document.getElementById('totalSaved');
@@ -128,7 +122,34 @@ async function loadSavedItems() {
 }
 
 
-// ================= INIT =================
+
+function loadNotificationCount() {
+
+    if (!user) return;
+
+    fetch(`${API}/api/messages/unread/${user.id}`)
+        .then(res => res.json())
+        .then(data => {
+
+            const badge = document.querySelector('.badge-notify');
+            if (!badge) return;
+
+            if (data.total > 0) {
+                badge.innerText = data.total;
+                badge.style.display = "inline-block";
+            } else {
+                badge.style.display = "none";
+            }
+        })
+        .catch(err => console.log(err));
+}
+
+
+
 loadProducts();
 loadSavedItems();
 loadMessages();
+loadNotificationCount();
+
+
+setInterval(loadNotificationCount, 5000);

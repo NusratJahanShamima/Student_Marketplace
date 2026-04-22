@@ -4,7 +4,7 @@
     object-fit: cover;
     border-radius: 10px;
 }
-/* Save hover effect */
+
 #saveBtn:hover {
     background-color: #198754;
     color: white;

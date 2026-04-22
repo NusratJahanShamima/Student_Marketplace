@@ -1,16 +1,16 @@
-/* 🔒 Disable body scroll */
+
 body {
     margin: 0;
     overflow: hidden;
 }
 
-/* 🔷 Navbar fixed */
+
 .navbar {
     height: 60px;
     z-index: 1000;
 }
 
-/* 🔷 Sidebar fixed */
+
 .sidebar {
     position: fixed;
     top: 60px;
@@ -21,7 +21,7 @@ body {
     padding: 15px;
 }
 
-/* Sidebar links */
+
 .sidebar .nav-link {
     color: #ccc;
     margin-bottom: 10px;
@@ -34,7 +34,7 @@ body {
     border-radius: 5px;
 }
 
-/* 🔷 CONTENT SCROLL ONLY */
+
 .content-area {
     margin-left: 220px;
     margin-top: 60px;
@@ -43,7 +43,7 @@ body {
     background: #f5f7fa;
 }
 
-/* Cards */
+
 .stat-card {
     padding: 20px;
     border-radius: 10px;
@@ -57,7 +57,7 @@ body {
     transform: translateY(-5px);
 }
 
-/* Notification */
+
 .badge-notify {
     position: absolute;
     top: -5px;
@@ -65,7 +65,7 @@ body {
     font-size: 10px;
 }
 
-/* Product list */
+
 .listing-item {
     background: white;
     padding: 12px;
@@ -76,15 +76,15 @@ body {
     align-items: center;
 }
 
-/* Hover */
+
 .listing-item:hover {
     background: #f1fdf5;
 }
 
-/* Image */
 .list-img {
     width: 50px;
     height: 50px;
     border-radius: 5px;
     margin-right: 10px;
 }
+
