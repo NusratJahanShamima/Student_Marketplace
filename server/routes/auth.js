@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../db');
 
-// ================= REGISTER =================
+// REGISTER
 router.post('/register', (req, res) => {
 
     const { name, email, password } = req.body;
@@ -42,7 +42,7 @@ router.post('/register', (req, res) => {
 });
 
 
-// ================= LOGIN =================
+// LOGIN
 router.post('/login', (req, res) => {
 
     const { email, password } = req.body;
@@ -64,7 +64,7 @@ router.post('/login', (req, res) => {
         if (result.length > 0) {
             res.json({
                 success: true,
-                user: result[0]   // ✅ send clean user object
+                user: result[0]   
             });
         } else {
             res.json({

@@ -3,7 +3,7 @@ const router = express.Router();
 const db = require('../db');
 
 
-// ================= GET CONVERSATIONS =================
+// GET CONVERSATIONS 
 router.get('/conversations/:user_id', (req, res) => {
 
     const user_id = req.params.user_id;
@@ -45,7 +45,7 @@ router.get('/conversations/:user_id', (req, res) => {
 });
 
 
-// ================= GET MESSAGES =================
+// GET MESSAGES
 router.get('/', (req, res) => {
 
     const { product_id, user_id } = req.query;
@@ -72,7 +72,7 @@ router.get('/', (req, res) => {
 });
 
 
-// ================= SEND MESSAGE =================
+// SEND MESSAGE
 router.post('/send', (req, res) => {
 
     const { sender_id, receiver_id, product_id, message } = req.body;
@@ -86,8 +86,8 @@ router.post('/send', (req, res) => {
     }
 
     const sql = `
-        INSERT INTO messages (sender_id, receiver_id, product_id, message)
-        VALUES (?, ?, ?, ?)
+        INSERT INTO messages (sender_id, receiver_id, product_id, message, is_read)
+        VALUES (?, ?, ?, ?, 0)
     `;
 
     db.query(sql, [sender_id, receiver_id, product_id, message], err => {
@@ -100,7 +100,7 @@ router.post('/send', (req, res) => {
 });
 
 
-// ================= COUNT MESSAGES =================
+// COUNT MESSAGES 
 router.get('/count/:user_id', (req, res) => {
 
     const user_id = req.params.user_id;
@@ -114,6 +114,51 @@ router.get('/count/:user_id', (req, res) => {
     db.query(sql, [user_id, user_id], (err, result) => {
         if (err) return res.json({ total: 0 });
         res.json({ total: result[0].total });
+    });
+});
+// UNREAD COUNT
+router.get('/unread/:user_id', (req, res) => {
+
+    const user_id = req.params.user_id;
+
+    const sql = `
+        SELECT COUNT(*) AS total
+        FROM messages
+        WHERE receiver_id = ? AND is_read = 0
+    `;
+
+    db.query(sql, [user_id], (err, result) => {
+
+        if (err) {
+            console.error(err);
+            return res.json({ total: 0 });
+        }
+
+        res.json({ total: result[0].total });
+    });
+});
+
+//  MARK AS READ
+router.post('/read', (req, res) => {
+
+    const { user_id, product_id, sender_id } = req.body;
+
+    const sql = `
+        UPDATE messages
+        SET is_read = 1
+        WHERE receiver_id = ?
+        AND sender_id = ?
+        AND product_id = ?
+    `;
+
+    db.query(sql, [user_id, sender_id, product_id], (err) => {
+
+        if (err) {
+            console.error(err);
+            return res.json({ success: false });
+        }
+
+        res.json({ success: true });
     });
 });
 

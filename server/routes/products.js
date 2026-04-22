@@ -4,10 +4,10 @@ const express = require('express');
 const router = express.Router();
 const db = require('../db');
 
-// ================= MULTER CONFIG =================
+// MULTER CONFIG 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        cb(null, 'server/uploads/');
+        cb(null, 'uploads/');
     },
     filename: (req, file, cb) => {
         cb(null, Date.now() + path.extname(file.originalname));
@@ -17,7 +17,7 @@ const storage = multer.diskStorage({
 const upload = multer({ storage });
 
 
-// ================= GET PRODUCTS (LIST) =================
+//GET PRODUCTS (LIST) 
 router.get('/', (req, res) => {
 
     const { category, search, user_id } = req.query;
@@ -25,25 +25,25 @@ router.get('/', (req, res) => {
     let sql = "SELECT * FROM products WHERE 1=1";
     let values = [];
 
-    // 🔹 seller dashboard (own products)
+    
     if (user_id) {
         sql += " AND seller_id = ?";
         values.push(user_id);
     }
 
-    // 🔹 category filter
+    
     if (category) {
         sql += " AND category = ?";
         values.push(category);
     }
 
-    // 🔹 search
+   
     if (search) {
         sql += " AND title LIKE ?";
         values.push('%' + search + '%');
     }
 
-    // 🔹 latest first
+    
     sql += " ORDER BY created_at DESC";
 
     db.query(sql, values, (err, result) => {
@@ -56,7 +56,7 @@ router.get('/', (req, res) => {
 });
 
 
-// ================= GET SINGLE PRODUCT =================
+
 router.get('/:id', (req, res) => {
 
     const id = req.params.id;
@@ -79,12 +79,12 @@ router.get('/:id', (req, res) => {
 });
 
 
-// ================= ADD PRODUCT =================
+// ADD PRODUCT 
 router.post('/add', upload.single('image'), (req, res) => {
 
     const { title, price, category, description, seller_id } = req.body;
 
-    // 🔴 SECURITY CHECK (VERY IMPORTANT)
+    
     if (!seller_id) {
         return res.status(401).json({ success: false, message: "Login required" });
     }
@@ -108,7 +108,7 @@ router.post('/add', upload.single('image'), (req, res) => {
 });
 
 
-// ================= DELETE PRODUCT =================
+// DELETE PRODUCT 
 router.delete('/:id', (req, res) => {
 
     const id = req.params.id;
@@ -127,12 +127,12 @@ router.delete('/:id', (req, res) => {
 });
 
 
-// ================= SAVE PRODUCT =================
+// SAVE PRODUCT
 router.post('/save', (req, res) => {
 
     const { user_id, product_id } = req.body;
 
-    // 🚫 Safety check
+    
     if (!user_id || !product_id) {
         return res.status(400).json({
             success: false,
@@ -147,7 +147,7 @@ router.post('/save', (req, res) => {
 
     db.query(sql, [user_id, product_id], (err) => {
 
-        // 🔥 Duplicate save caught here
+        
         if (err) {
             if (err.code === 'ER_DUP_ENTRY') {
                 return res.json({
@@ -171,7 +171,7 @@ router.post('/save', (req, res) => {
 });
 
 
-// ================= UNSAVE PRODUCT =================
+// UNSAVE PRODUCT
 router.post('/unsave', (req, res) => {
 
     const { user_id, product_id } = req.body;
@@ -192,7 +192,7 @@ router.post('/unsave', (req, res) => {
     });
 });
 
-// ================= GET SAVED PRODUCTS =================
+// GET SAVED PRODUCTS 
 router.get('/saved/:user_id', (req, res) => {
 
     const user_id = req.params.user_id;
